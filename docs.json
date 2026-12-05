@@ -1,0 +1,220 @@
+{
+    "$schema": "https://mintlify.com/docs.json",
+    "theme": "maple",
+    "themeVersion": 2,
+    "name": "Daubs",
+    "description": "User guide for Daubs: creating custom AI assistants, chatting with files and voice, using built-in tools, and managing plans and privacy.",
+    "colors": {
+        "primary": "#3372DE",
+        "light": "#5B98FA",
+        "dark": "#4589F7"
+    },
+    "logo": {
+        "light": "/logo/light.svg",
+        "dark": "/logo/dark.svg",
+        "href": "/"
+    },
+    "favicon": "/favicon.svg",
+    "appearance": {
+        "default": "dark",
+        "strict": false
+    },
+    "background": {
+        "color": {
+            "dark": "#0D0F14",
+            "light": "#F7F8FA"
+        },
+        "decoration": "gradient"
+    },
+    "fonts": {
+        "heading": {
+            "family": "Raleway"
+        },
+        "body": {
+            "family": "Geist"
+        }
+    },
+    "icons": {
+        "library": "lucide"
+    },
+    "styling": {
+        "eyebrows": "breadcrumbs",
+        "codeblocks": {
+            "theme": {
+                "light": "github-light",
+                "dark": "tokyo-night"
+            }
+        }
+    },
+    "search": {
+        "prompt": "Search Daubs guides, tools, and settings..."
+    },
+    "contextual": {
+        "options": [
+            "copy",
+            "view",
+            "chatgpt",
+            "claude"
+        ],
+        "display": "header"
+    },
+    "navbar": {
+        "links": [
+            {
+                "label": "Tools",
+                "href": "/tools/overview"
+            },
+            {
+                "label": "Plans & Limits",
+                "href": "/account/plans-and-limits"
+            }
+        ],
+        "primary": {
+            "type": "button",
+            "label": "Quickstart",
+            "href": "/quickstart"
+        }
+    },
+    "footer": {
+        "links": [
+            {
+                "header": "Get Started",
+                "items": [
+                    {
+                        "label": "Welcome to Daubs",
+                        "href": "/"
+                    },
+                    {
+                        "label": "Quickstart",
+                        "href": "/quickstart"
+                    },
+                    {
+                        "label": "Sign In & Onboarding",
+                        "href": "/getting-started/account-setup"
+                    },
+                    {
+                        "label": "Create & Customize a Daub",
+                        "href": "/daubs/creating-daubs"
+                    }
+                ]
+            },
+            {
+                "header": "Chat & Tools",
+                "items": [
+                    {
+                        "label": "Chatting & Conversations",
+                        "href": "/chat/conversations"
+                    },
+                    {
+                        "label": "Attachments & Dictation",
+                        "href": "/chat/files-and-voice"
+                    },
+                    {
+                        "label": "Built-in Tools",
+                        "href": "/tools/overview"
+                    },
+                    {
+                        "label": "Desktop Local Browser",
+                        "href": "/tools/local-browser"
+                    }
+                ]
+            },
+            {
+                "header": "Account & Privacy",
+                "items": [
+                    {
+                        "label": "Plans & Limits",
+                        "href": "/account/plans-and-limits"
+                    },
+                    {
+                        "label": "Privacy & Data Export",
+                        "href": "/account/privacy-and-data"
+                    },
+                    {
+                        "label": "Security & Sessions",
+                        "href": "/account/security-and-sessions"
+                    },
+                    {
+                        "label": "Troubleshooting & FAQ",
+                        "href": "/troubleshooting"
+                    }
+                ]
+            }
+        ]
+    },
+    "errors": {
+        "404": {
+            "redirect": false,
+            "title": "Page not found",
+            "description": "This page does not exist in the Daubs documentation. Start from [Welcome to Daubs](/) or check [Troubleshooting & FAQ](/troubleshooting)."
+        }
+    },
+    "navigation": {
+        "tabs": [
+            {
+                "tab": "Guide",
+                "icon": "sparkles",
+                "groups": [
+                    {
+                        "group": "Get Started",
+                        "pages": [
+                            "index",
+                            "quickstart",
+                            "getting-started/account-setup"
+                        ]
+                    },
+                    {
+                        "group": "Your Daubs",
+                        "pages": [
+                            "daubs/creating-daubs",
+                            "daubs/models-and-personalities",
+                            "daubs/instructions-and-style"
+                        ]
+                    }
+                ]
+            },
+            {
+                "tab": "Chat & Tools",
+                "icon": "message-square",
+                "groups": [
+                    {
+                        "group": "Conversations",
+                        "pages": [
+                            "chat/conversations",
+                            "chat/files-and-voice"
+                        ]
+                    },
+                    {
+                        "group": "Tools & Capabilities",
+                        "pages": [
+                            "tools/overview",
+                            "tools/web-and-files",
+                            "tools/local-browser"
+                        ]
+                    }
+                ]
+            },
+            {
+                "tab": "Settings & Privacy",
+                "icon": "shield",
+                "groups": [
+                    {
+                        "group": "Account & Billing",
+                        "pages": [
+                            "account/profile-and-appearance",
+                            "account/plans-and-limits"
+                        ]
+                    },
+                    {
+                        "group": "Privacy & Help",
+                        "pages": [
+                            "account/privacy-and-data",
+                            "account/security-and-sessions",
+                            "troubleshooting"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

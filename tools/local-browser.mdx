@@ -1,0 +1,41 @@
+---
+title: "Desktop Local Browser"
+description: "How the Local browser tool works in the Daubs desktop app, including supported actions and safety boundaries."
+icon: "monitor"
+---
+
+When you chat from the **Daubs desktop app**, your Daubs can use **Local browser** (`local_browser`) to search the web and interact with live pages directly through a browser controlled on your computer.
+
+## Why Desktop Uses Local Browser
+
+- **Replaces cloud browsing tools**: While active in the desktop app, `Local browser` automatically replaces cloud `Web search` and `Cloud browser` for that turn, avoiding cloud browsing limits.
+- **Works with interactive sites**: Unlike read-only link fetchers, `Local browser` can click navigation elements, fill text fields, switch dropdown options, and inspect dynamically rendered pages step by step.
+
+<Note>
+**Local browser** requires the desktop app (`Desktop app` badge in **Plugins**). On web and mobile browsers, Daubs use **Web search**, **Read web pages**, and **Cloud browser** instead.
+</Note>
+
+## Supported Actions
+
+Each step operates on numbered interactive elements (`ref`) visible in the current viewport snapshot (up to **100 elements** per snapshot) alongside the page title, URL, and visible text:
+
+| Action | Purpose |
+|---|---|
+| `search` | Run a web search and return structured result titles, URLs, and snippets. |
+| `open` | Navigate to a full `http://` or `https://` URL. |
+| `click` | Click a numbered link, button, tab, checkbox, radio button, or menu item. |
+| `type` | Enter text into a numbered input field or textbox, with optional Enter submission. |
+| `select` | Choose an option from a `<select>` dropdown by its visible label. |
+| `scroll` | Scroll `up` or `down` on the current page. |
+| `back` | Navigate back to the previous page in browser history. |
+| `read` | Re-read the current page after dynamic updates without changing location. |
+
+Each individual browser step waits up to **60 seconds** for your device to return a snapshot before telling the Daub the page did not respond in time.
+
+## Built-in Safety & Privacy Boundaries
+
+Even with `Local browser` enabled, Daubs follow strict rules when acting on your behalf:
+
+- **No silent logins or passwords**: Password input values are masked in page snapshots, and a Daub will ask you to sign in yourself rather than entering passwords for you.
+- **No unauthorized purchases or submissions**: A Daub will not enter payment details, buy items, book reservations, send messages, or submit final forms unless you explicitly instruct it to perform that exact action.
+- **Per-Daub toggle**: You can turn `Local browser` off individually for any Daub under **Edit Daub -> Tools** if you prefer it never controls a local browser session.

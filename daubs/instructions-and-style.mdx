@@ -1,0 +1,65 @@
+---
+title: "Instructions & Reply Style"
+description: "How custom Daub instructions interact with your global profile preferences."
+icon: "sliders-horizontal"
+---
+
+Daubs combines three layers of context when answering: your global account preferences, the Daub's own role and instructions, and what you ask right now in chat.
+
+## Priority Order
+
+When preferences overlap or conflict, stronger specificity wins:
+
+<Steps>
+  <Step title="Your latest message in chat">
+    Explicit instructions inside the current conversation always take top priority ("answer in three bullet points", "reply in Spanish", "skip the summary").
+  </Step>
+  <Step title="Daub tagline & instructions">
+    Your per-Daub **What's it for?** tagline and **Instructions** (up to 2,000 characters) override the Daub's personality preset whenever you specify a different style or role.
+  </Step>
+  <Step title="Daub personality">
+    Shapes tone and expression when your instructions do not ask for a different manner.
+  </Step>
+  <Step title="Global Personalization settings">
+    Your account's **Tone**, **Answer length**, and **Interests** act as quiet defaults across every Daub until overridden above.
+  </Step>
+</Steps>
+
+## Writing Effective Instructions
+
+Keep instructions specific, testable, and focused on outcomes rather than vague traits.
+
+<AccordionGroup>
+  <Accordion title="Define the role and audience">
+    Specify what kind of help you want and your baseline knowledge level.
+    Example: `"Help me review TypeScript backend code for edge cases, race conditions, and unclear naming. Skip basic syntax explanations."`
+  </Accordion>
+  <Accordion title="Set output format and constraints">
+    State how answers should look when you want consistency.
+    Example: `"Start with a one-sentence verdict, followed by numbered action items. Keep explanations under 150 words unless I ask to go deeper."`
+  </Accordion>
+  <Accordion title="Specify tool habits">
+    You can guide when the Daub should check tools.
+    Example: `"Always verify current API versions with web_search before giving configuration steps, and show sources."`
+  </Accordion>
+</AccordionGroup>
+
+<Check>
+You can mention `local_browser`, `web_search`, or `run_code` naturally by describing the behavior you want ("search the web before answering", "test math or parsing by running code"), or simply toggle specific capabilities off in the Daub's **Tools** switches when you never want it to use them.
+</Check>
+
+## Global Personalization Options
+
+Change these at any time under **Settings -> Personalization**:
+
+- **Tone**:
+  - `Casual`: Relaxed and friendly, like a smart friend.
+  - `Balanced`: Warm, clear, and to the point.
+  - `Precise`: Neutral, exact, and without small talk.
+- **Answer length**:
+  - `Short`: Direct answer first, details on request.
+  - `Medium`: Clear answer with the main reasoning.
+  - `Detailed`: Thorough walkthrough with steps and examples.
+- **Interests**: Up to 6 selected topics providing subtle background context.
+
+Any update to **Settings -> Personalization** applies immediately on your next message.

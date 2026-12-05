@@ -1,0 +1,62 @@
+---
+title: "Troubleshooting & FAQ"
+description: "Solutions for sign-in, upload, voice dictation, limit, and connection issues."
+icon: "help-circle"
+---
+
+Common issues and how to resolve them quickly.
+
+## Sign-in & Onboarding
+
+<AccordionGroup>
+  <Accordion title="The verification email was rejected or did not arrive">
+    - Wait for the 30-second resend timer and check your spam or promotions folders.
+    - If you see `"This email can't receive sign-in codes"`, your email domain is flagged as disposable or lacks valid mail delivery records. Use a standard personal or work email address.
+    - Too many verification attempts or code requests lock sends briefly for rate protection; wait and request a fresh code.
+  </Accordion>
+  <Accordion title="Why is my username invalid?">
+    Usernames are converted to lowercase with any leading `@` removed and must meet all of these rules:
+    - 3 to 20 characters long
+    - Starts with a letter (`a-z`)
+    - Uses only lowercase letters, numbers, and single underscores (`_`)
+    - No consecutive underscores (`__`), no trailing underscore, and not a reserved word (`admin`, `support`, `daubs`, etc.)
+  </Accordion>
+  <Accordion title="My profile photo upload failed">
+    Check that the file is a **JPEG**, **PNG**, or **WebP** image, at least **128 x 128 px** in resolution, and under **25 MB** before cropping.
+  </Accordion>
+</AccordionGroup>
+
+## Chatting, Files & Voice
+
+<AccordionGroup>
+  <Accordion title="I see 'A reply is still being written in this chat'">
+    Each conversation processes one reply at a time. Wait for the active response to finish or press `Esc` / **Stop** before sending the next message.
+  </Accordion>
+  <Accordion title="Why did my message say the connection dropped?">
+    If your internet connection disconnects right as you press send, Daubs retries automatically without duplicating the turn. If the reply already started on the server before your browser lost the stream, reopen or refresh the conversation to view the saved reply.
+  </Accordion>
+  <Accordion title="A PDF or image file cannot be attached or read">
+    - Chat supports **`.txt`**, **`.md`/`.markdown`**, **`.csv`**, **`.json`**, and **`.pdf`** files up to **5 MB** per file and **5 files** per message.
+    - Make sure **Read files** is turned on under **Edit Daub -> Tools**.
+    - Image files (`PNG`, `JPEG`, `WebP`) cannot be inspected in chat messages, and scanned PDFs without a selectable text layer contain no readable text.
+  </Accordion>
+  <Accordion title="The microphone button for dictation is missing">
+    Voice dictation uses the browser's Web Speech API and is shown only in **Chrome**, **Edge**, and **Safari**. It is not available in **Firefox** or the **Daubs desktop app**. If the mic icon appears on a supported browser and fails to start, check site microphone permissions in your browser settings.
+  </Accordion>
+</AccordionGroup>
+
+## Limits & Tools
+
+<AccordionGroup>
+  <Accordion title="I hit a daily message limit or AI token allowance">
+    Open **Settings -> Billing** to see your current daily message counter, per-provider token meters (**DeepSeek** and **Claude Haiku**), and the exact reset time in your local time zone (daily limits reset at midnight UTC; monthly token limits reset on the 1st UTC).
+
+    If only one AI model reached its limit, edit your Daub and switch its **Model** to the other provider to continue right away.
+  </Accordion>
+  <Accordion title="A tool shows 'Not set up yet' or failed mid-reply">
+    Open **Plugins** in the lower-left sidebar to check workspace availability for all 9 tools:
+    - Tools labeled **Not set up yet** are currently disabled on the server.
+    - **Local browser** requires the Daubs desktop app (`Desktop app`).
+    - If an active tool fails due to a temporary third-party outage, retry your prompt once or check the step details by expanding the completed activity block above the reply.
+  </Accordion>
+</AccordionGroup>

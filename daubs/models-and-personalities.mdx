@@ -1,0 +1,49 @@
+---
+title: "Models & Personalities"
+description: "How AI model selection, automatic failover, and Daub personalities work."
+icon: "cpu"
+---
+
+Each Daub lets you pair a conversational personality with a selectable AI model.
+
+## Selectable Models
+
+You choose the model when creating or editing a Daub:
+
+| Model | Option ID | Description in App |
+|---|---|---|
+| **DeepSeek** (default) | `deepseek-flash` | Fast and thorough. Default for new Daubs. |
+| **Claude Haiku** | `claude-haiku-5-5` | Anthropic's quick model with warm, careful writing. |
+
+If a model provider is temporarily disabled or unconfigured, it appears greyed out in the selector (`Not available right now`). Existing Daubs assigned to that model continue to display their selection until you switch.
+
+### Switching Models Mid-Thread
+
+Editing a Daub to switch between DeepSeek and Claude Haiku keeps every existing conversation intact. Only subsequent turns use the newly selected model.
+
+### Automatic Outage Failover
+
+If a model provider returns a temporary outage before any reply text has streamed, Daubs automatically retries once against the other configured provider so your message does not fail silently. If both providers are unreachable, the error message offers a **Try again** action on your unsent turn.
+
+## Personalities
+
+Your Daub's **Personality** affects two things: how its animated face reacts on screen and the conversational voice blended into its behavior.
+
+| Personality | Label in Picker | Conversational Style |
+|---|---|---|
+| `curious` (default) | **Curious** (`Digs into the why`) | Explores underlying reasons and occasionally asks a sharp follow-up question. |
+| `focused` | **Focused** (`Gets to the point`) | Tight, direct answers with minimal buildup. |
+| `cheerful` | **Cheerful** (`Warm and upbeat`) | Encouraging tone that acknowledges progress. |
+| `playful` | **Playful** (`Quick and witty`) | Light, brisk humor when appropriate without sacrificing accuracy. |
+| `zen` | **Calm** (`Unhurried`) | Reassuring, measured phrasing that reduces pressure. |
+| `wonder` | **Dreamy** (`Loves big ideas`) | Draws connections to bigger concepts and surprising facts. |
+| `observant` | **Sharp-eyed** (`Notices the details`) | Flags subtle details and easy-to-miss edge cases. |
+| `cheeky` | **Cheeky** (`Honest, with a wink`) | Candid perspective with gentle teasing. |
+
+## Shared Reply Behavior
+
+Regardless of personality or model, every Daub follows baseline quality rules:
+- **Matches your language**: Replies in the language you write in, using natural phrasing for that language.
+- **No fluff or canned menus**: Skips generic filler openings and avoids listing unsolicited next-step menus unless needed.
+- **No guessing on facts**: Uses live search or page-reading tools for current information when enabled, or briefly states when something cannot be verified rather than inventing an answer.
+- **Readable formatting**: Uses plain text for conversational replies and Markdown lists, tables, or code blocks only where structure helps.

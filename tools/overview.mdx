@@ -1,0 +1,40 @@
+---
+title: "Built-in Tools Overview"
+description: "How Daubs choose, run, and control the 9 built-in tools during replies."
+icon: "wrench"
+---
+
+Daubs do not rely solely on training memory. Each Daub has access to up to **9 built-in tools** that run live during a turn when needed to search the web, open links, inspect attached files, do exact math or time conversions, run JavaScript/TypeScript, ask another Daub, or automate the desktop browser.
+
+## Checking Tool Availability
+
+Open **Plugins** in the lower-left sidebar to inspect every tool's live status across your workspace:
+
+- **Available**: Active and ready for any Daub that has that switch turned on.
+- **Not set up yet**: Disabled at the workspace level; the per-Daub switch remains off until configured by the workspace operator.
+- **Desktop app**: Indicates `Local browser`, which runs directly on your machine inside the Daubs desktop client rather than on cloud servers.
+
+## Per-Daub Tool Switches
+
+When creating or editing a Daub, scroll to **Tools** to enable or disable each capability independently. All available tools default to **on** for new Daubs, and turning off tools a Daub does not need keeps it focused.
+
+For example:
+- Keep **Web search**, **Read web pages**, and **Cloud browser** on for a research Daub.
+- Turn everything off except **Read files**, **Calculator**, or **Run code** for an offline coding or study Daub that should work strictly from what you paste or attach.
+
+<Columns cols={2}>
+  <Card title="Web Search, Reading & Code" icon="globe" href="/tools/web-and-files">
+    Detailed behavior, limits, and usage notes for all 8 cloud and workspace tools.
+  </Card>
+  <Card title="Desktop Local Browser" icon="monitor" href="/tools/local-browser">
+    How local browser automation works on desktop, what actions it performs, and safety rules.
+  </Card>
+</Columns>
+
+## Multi-Step Execution & Limits
+
+A Daub can chain multiple tool calls inside a single reply before writing its final response (up to **6 tool rounds per turn**, with up to **5 tool calls per round**).
+
+- **Live visibility**: You see each active tool step in real time above the reply, along with timing and source pills once finished.
+- **Daily tool allowances**: Usage-intensive cloud tools (`Web search`, `Read web pages`, `Cloud browser`, `Run code`, `Ask other Daubs`) follow per-user daily UTC quotas scaled by your account plan (`1x` Free, `5x` Pro, `20x` Ultra). Calculator, Date & time, and Read files have no daily usage cap.
+- **No silent invention**: If a tool fails or reaches its limit mid-turn, the Daub reports what could not be checked rather than fabricating results.

@@ -1,0 +1,57 @@
+---
+title: "Privacy, Data Export & Deletion"
+description: "Control usage analytics, error reporting, email masking, JSON exports, and chat deletion."
+icon: "shield"
+---
+
+Privacy controls live under **Settings -> Privacy & Data**. Changes to telemetry modes apply immediately on your current device as well as saving to your account.
+
+## Where Your Messages Go
+
+- **Account storage**: Your Daubs, conversations, and extracted attachment text are stored with your account so threads sync across devices.
+- **AI model providers**: To write a reply, the Daub's messages are sent only to the model provider configured for that Daub (**DeepSeek** or **Anthropic** for Claude Haiku).
+- **No chat content in telemetry**: Your conversation messages and replies are **never** sent to product analytics or error tracking.
+
+## Diagnostics Controls
+
+### Usage analytics
+
+Powered by PostHog to measure product behavior. Choose between three levels:
+
+| Mode | What is shared |
+|---|---|
+| **Everything** (default) | Feature usage, page navigation, masked session replays, and click heatmaps. |
+| **Essentials** | Only pages opened and key actions (such as sending a message). No session replays or heatmaps. |
+| **Nothing** | Nothing tied to your account (`None`). Anonymous AI usage metrics (tokens, speed, cost) are still tracked without personal identity. |
+
+### Error reports
+
+Powered by Sentry to detect bugs and latency regressions. Choose between three levels:
+
+| Mode | What is shared |
+|---|---|
+| **Everything** (default) | Error reports, timing measurements, and a masked replay of moments leading up to an error. |
+| **Errors only** | Crash and error reports only. No performance traces or replays. |
+| **Off** | Nothing sent from your browser session. |
+
+## Screen Sharing Protection
+
+Toggle **Hide personal information** on to mask your email address across the Daubs interface (showing `Hidden` with an eye icon in Settings when needed). Use this before screen sharing, streaming, or recording demos.
+
+## Downloading Your Data
+
+Under **Your data -> Download my data**, click **Download** to export everything stored on your account as a single portable JSON file (`daubs-data-YYYY-MM-DD.json`, format `daubs-export/1`).
+
+Your export contains:
+- **Account profile**: Name, username, email, avatar, interests, preferred tone and length, privacy flags, and plan.
+- **Custom Daubs**: Every Daub you created along with its tagline, instructions, model, tools, and visual appearance.
+- **Conversations & messages**: Complete conversation history including model names, tool step records, and extracted text layers from attached files.
+
+<Note>
+For rate protection, you can trigger **Download my data** up to **5 times per hour**.
+</Note>
+
+## Deleting Chats or Account Data
+
+- **Delete all chats**: Removes every conversation across all devices after a two-step confirmation. Your account, profile, settings, and custom Daubs remain intact. Export your archive first if you want a backup.
+- **Delete all of my data**: Full self-serve account deletion is listed in **Danger zone** and marked **Coming soon** in the app today. Until it launches, you can export your JSON archive and use **Delete all chats** to erase all conversation history.
