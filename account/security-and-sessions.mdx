@@ -1,34 +1,20 @@
 ---
-title: "Security & Active Sessions"
-description: "Passwordless login protection, signing out of other devices, and tool safety defaults."
-icon: "lock"
+title: "Security"
+description: "How signing in keeps you safe, signing out other devices, and the limits on what tools can do."
 ---
 
-Daubs reduces account risk by avoiding passwords altogether and giving you direct control over active sessions.
+## No passwords
 
-## Passwordless Authentication
+You sign in with a one-time code sent to your email, or with Google if it's on. There's no password to leak, reuse or forget. Codes work once, expire quickly, and you can only ask for and try so many in an hour.
 
-You sign in exclusively using one-time 6-digit codes sent to your email address (or Google OAuth when enabled):
-- There is no password database to leak or reused credentials to guess.
-- Sign-in verification codes are single-use, short-lived, and protected by strict hourly send and verification attempt limits.
+## Signing out
 
-## Managing Devices & Sessions
+- **This device**: click **Sign out** at the bottom of Settings.
+- **Every other device**: in **Settings => Security**, click **Sign out others**. Every other browser and app signed in to your account has to sign in again. Use it if you signed in somewhere you don't trust, or lost a device.
 
-### Sign out of this device
+## Limits on what tools can do
 
-Click **Sign out** at the bottom of the Settings sidebar to end your current session and return to the login screen.
-
-### Sign out of other devices
-
-If you logged in on a shared browser, borrowed computer, or lost a phone, open **Settings -> Security** and click **Sign out others**:
-
-- Immediately invalidates **every session except the one you are currently using**.
-- Any other web browser, desktop app, or mobile session signed into your account will be prompted to sign in again.
-
-## Built-in Tool Safeguards
-
-When Daubs interact with external links, run code, or automate a local browser, built-in guardrails protect your session and environment:
-
-- **Link reading (`fetch_url`)**: Restricted to public internet `http://` and `https://` URLs on standard ports (`80`, `443`); blocks internal network addresses, `localhost`, and URLs containing embedded login credentials.
-- **Code execution (`run_code`)**: Runs JavaScript and TypeScript in an isolated throwaway sandbox with no internet access and automatic teardown after completion.
-- **Local browser (`local_browser`)**: Masks password inputs in snapshots, asks you to complete account logins yourself, and refuses to submit payments, bookings, or forms without explicit instruction.
+- **Reading links** works only on public web pages. It can't reach your local network or links with a login in them.
+- **Running code** happens in a sealed sandbox with no internet, deleted right after.
+- **The local browser** never sees your passwords, asks you to sign in yourself, and doesn't pay, book, send or submit anything unless you told it to.
+- **Connected apps** never send email on their own. Text inside emails and files can't give a Daub orders. See [Connected apps](/tools/connected-apps).

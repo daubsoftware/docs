@@ -1,49 +1,43 @@
 ---
-title: "Models & Personalities"
-description: "How AI model selection, automatic failover, and Daub personalities work."
-icon: "cpu"
+title: "Models and personalities"
+description: "The AI behind a Daub, and the personality on top."
 ---
 
-Each Daub lets you pair a conversational personality with a selectable AI model.
+## The AI behind a Daub
 
-## Selectable Models
+You pick the AI when you make or edit a Daub.
 
-You choose the model when creating or editing a Daub:
+| AI | What it's like |
+|---|---|
+| DeepSeek | Fast and thorough. New Daubs start with it. |
+| Claude Haiku | Anthropic's quick model. Warm, careful writing. |
 
-| Model | Option ID | Description in App |
-|---|---|---|
-| **DeepSeek** (default) | `deepseek-flash` | Fast and thorough. Default for new Daubs. |
-| **Claude Haiku** | `claude-haiku-5-5` | Anthropic's quick model with warm, careful writing. |
+Switching keeps every chat. Only the replies after the switch come from the new AI.
 
-If a model provider is temporarily disabled or unconfigured, it appears greyed out in the selector (`Not available right now`). Existing Daubs assigned to that model continue to display their selection until you switch.
-
-### Switching Models Mid-Thread
-
-Editing a Daub to switch between DeepSeek and Claude Haiku keeps every existing conversation intact. Only subsequent turns use the newly selected model.
-
-### Automatic Outage Failover
-
-If a model provider returns a temporary outage before any reply text has streamed, Daubs automatically retries once against the other configured provider so your message does not fail silently. If both providers are unreachable, the error message offers a **Try again** action on your unsent turn.
+If one isn't available for a while, it shows as **Not available right now** and you can't pick it until it's back. When an AI goes down before a reply has started, Daubs tries the other one once, so your message doesn't just fail.
 
 ## Personalities
 
-Your Daub's **Personality** affects two things: how its animated face reacts on screen and the conversational voice blended into its behavior.
+A personality changes two things: how the Daub's face moves while it works, and how it talks.
 
-| Personality | Label in Picker | Conversational Style |
+| Personality | In short | How it talks |
 |---|---|---|
-| `curious` (default) | **Curious** (`Digs into the why`) | Explores underlying reasons and occasionally asks a sharp follow-up question. |
-| `focused` | **Focused** (`Gets to the point`) | Tight, direct answers with minimal buildup. |
-| `cheerful` | **Cheerful** (`Warm and upbeat`) | Encouraging tone that acknowledges progress. |
-| `playful` | **Playful** (`Quick and witty`) | Light, brisk humor when appropriate without sacrificing accuracy. |
-| `zen` | **Calm** (`Unhurried`) | Reassuring, measured phrasing that reduces pressure. |
-| `wonder` | **Dreamy** (`Loves big ideas`) | Draws connections to bigger concepts and surprising facts. |
-| `observant` | **Sharp-eyed** (`Notices the details`) | Flags subtle details and easy-to-miss edge cases. |
-| `cheeky` | **Cheeky** (`Honest, with a wink`) | Candid perspective with gentle teasing. |
+| Curious | Digs into the why | Explains why things are the way they are, and now and then asks one sharp follow-up question. |
+| Focused | Gets to the point | Short, tight answers. |
+| Cheerful | Warm and upbeat | Encouraging, and notices your progress. |
+| Playful | Quick and witty | Light and funny when it fits, never at the cost of being right. |
+| Calm | Unhurried | Reassuring, and takes the pressure off. |
+| Dreamy | Loves big ideas | Enjoys big ideas and the odd surprising fact. |
+| Sharp-eyed | Notices the details | Points out what's easy to miss. |
+| Cheeky | Honest, with a wink | Says what it thinks, with a bit of gentle teasing. |
 
-## Shared Reply Behavior
+Your instructions always win over the personality. A Cheerful Daub told to be blunt will be blunt.
 
-Regardless of personality or model, every Daub follows baseline quality rules:
-- **Matches your language**: Replies in the language you write in, using natural phrasing for that language.
-- **No fluff or canned menus**: Skips generic filler openings and avoids listing unsolicited next-step menus unless needed.
-- **No guessing on facts**: Uses live search or page-reading tools for current information when enabled, or briefly states when something cannot be verified rather than inventing an answer.
-- **Readable formatting**: Uses plain text for conversational replies and Markdown lists, tables, or code blocks only where structure helps.
+## What every Daub does
+
+Whatever the AI or personality:
+
+- It answers in the language you write in.
+- It skips filler, and doesn't end every reply with a list of things it could do next.
+- It doesn't make up facts. With web tools on, it checks. Without them, it says what it can't check.
+- It keeps chat replies as plain text, and uses lists, tables or code only when they help.

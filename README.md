@@ -1,15 +1,15 @@
 # Daubs Documentation
 
-End-user documentation for Daubs, built with [Mintlify](https://mintlify.com).
+End-user documentation for Daubs, built with [Mintlify](https://mintlify.com)
 
 ## Structure
 
-- `docs.json`: Navigation, Maple v2 theme, dark palette, fonts, and search settings
-- `style.css`: Custom dark-mode surface overrides matching the Daubs interface
-- `favicon.svg` and `logo/`: Brand assets for light and dark themes
-- `index.mdx`, `quickstart.mdx`, `getting-started/`, `daubs/`, `chat/`, `tools/`, `account/`, `troubleshooting.mdx`: User guide pages
+- `docs.json`: navigation, Mint theme, colors, Raleway and search
+- `style.css`: the Daubs look on top of the theme, with the same oklch tokens as `marketing/` in light and dark
+- `favicon.png` and `logo/`: the same logo as www.daubs.app, for light and dark
+- `index.mdx`, `quickstart.mdx`, `getting-started/`, `daubs/`, `chat/`, `tools/`, `account/`, `troubleshooting.mdx`: the guide
 
-## Local Preview & Validation
+## Local preview and checks
 
 ```bash
 npx mint dev

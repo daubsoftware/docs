@@ -1,60 +1,41 @@
 ---
-title: "Attachments & Voice Dictation"
-description: "Attach text documents and PDFs to messages or dictate using your browser microphone."
-icon: "paperclip"
+title: "Files and voice"
+description: "Give a Daub documents to work from, or talk instead of typing."
 ---
 
-You can ground a conversation with uploaded documents or dictate messages hands-free from supported browsers.
+## Files
 
-## File Attachments
-
-### Supported file types and limits
-
-When the active Daub has **Read files** enabled (available by default), you can attach documents directly in the composer:
+With **Read files** on for the Daub (it's on by default), you can attach files to a message.
 
 | Limit | Value |
 |---|---|
-| Files per message | Up to **5 files** |
-| Maximum size per file | **5 MB** |
-| Accepted formats | `.txt`, `.md`, `.markdown`, `.csv`, `.json`, `.pdf` |
+| Files per message | up to 5 |
+| Size | up to 5 MB each |
+| Types | `.txt`, `.md`, `.csv`, `.json`, `.pdf` |
+
+To attach, click the paperclip, drag files onto the message box, or paste them.
+
+Files upload right away and show above the message box. Click **×** on one to remove it. A file you upload but never send is deleted after 24 hours.
+
+We keep only the text from a file, plus its name, type and size. That text is in your data when you [download it](/account/privacy-and-data).
 
 <Warning>
-Daubs only extract and read the **selectable text layer** from uploaded PDFs. Scanned image-only PDFs without embedded text and standalone image files (`PNG`, `JPEG`, `WebP`) cannot be inspected in chat messages.
+A Daub reads the text in a file, not pictures. Scanned PDFs with no text in them, and image files like PNG or JPEG, can't be read.
 </Warning>
 
-### Ways to attach
+## Voice
 
-- Click the **paperclip** icon in the composer to browse files.
-- **Drag and drop** files directly onto the message composer.
-- **Paste** a copied file from your clipboard into the composer.
+In Chrome, Edge and Safari there's a microphone button next to the paperclip. It's not there in Firefox or the desktop app.
 
-Files upload right away as pending chips above the text box. If you change your mind before sending, click the `x` on a chip to remove and delete it. Any uploaded file that is not attached to a sent message expires automatically after **24 hours**.
+1. Click the microphone and allow access if your browser asks.
+2. Talk. Your words show up after what you've typed. Words that are still being worked out look a little lighter.
+3. Finish the way you like:
+   - Click the microphone again to stop, and edit before you send.
+   - Press `Enter` or click **Send** to send straight away.
+   - Press `Esc` to throw away what you said.
 
-For privacy and portability, Daubs stores only the extracted text from attached documents (alongside filename, type, size, and page count for PDFs). When you download your account archive in **Settings -> Privacy & Data**, that extracted text is included.
-
-## Voice Dictation
-
-In supported browsers, a **microphone** button appears in the composer next to the attachment button.
-
-### Browser availability
-
-Voice dictation relies on the browser's native speech recognizer (Web Speech API), so recognition happens directly through your browser without extra setup:
-
-- **Supported**: Chrome, Edge, Safari.
-- **Unavailable**: Firefox and the Daubs desktop app (the microphone button is hidden automatically).
-
-Dictation uses your browser's active language setting (`navigator.language`).
-
-### How dictation behaves
-
-1. Click the **microphone** button and allow microphone access if your browser prompts you.
-2. Dictated words append after any text already typed in the composer. Confirmed words render normally while words still being recognized appear slightly lighter until finalized.
-3. On desktop devices with a microphone stream available, a live audio waveform renders inside the composer while you speak.
-4. Choose how to finish:
-   - Click **Stop** (the mic button) to place the recognized transcript into the text box so you can edit before sending.
-   - Click **Send** (or press `Enter`) while still speaking to wrap up the final words and send immediately.
-   - Press `Esc` with the composer focused to cancel dictation and discard what was spoken since starting.
+Daubs listens in your browser's language.
 
 <Note>
-To avoid leaving your microphone open unintentionally, dictation stops automatically after **15 seconds of silence** or after a **3-minute continuous session**.
+So the microphone isn't left on by accident, it stops after 15 seconds of silence, or after 3 minutes.
 </Note>

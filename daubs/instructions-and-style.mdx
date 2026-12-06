@@ -1,65 +1,43 @@
 ---
-title: "Instructions & Reply Style"
-description: "How custom Daub instructions interact with your global profile preferences."
-icon: "sliders-horizontal"
+title: "Instructions and reply style"
+description: "Tell a Daub how to help, and how that fits with your own settings."
 ---
 
-Daubs combines three layers of context when answering: your global account preferences, the Daub's own role and instructions, and what you ask right now in chat.
+A Daub answers from a few layers of what you've told it. When they disagree, the more specific one wins:
 
-## Priority Order
+1. **What you say in the chat.** "Answer in three bullet points" or "reply in Spanish" beats everything else.
+2. **The Daub's instructions** and what it's for.
+3. **The Daub's personality.**
+4. **Your settings**: tone, answer length and interests, for every Daub.
 
-When preferences overlap or conflict, stronger specificity wins:
+## Writing good instructions
 
-<Steps>
-  <Step title="Your latest message in chat">
-    Explicit instructions inside the current conversation always take top priority ("answer in three bullet points", "reply in Spanish", "skip the summary").
-  </Step>
-  <Step title="Daub tagline & instructions">
-    Your per-Daub **What's it for?** tagline and **Instructions** (up to 2,000 characters) override the Daub's personality preset whenever you specify a different style or role.
-  </Step>
-  <Step title="Daub personality">
-    Shapes tone and expression when your instructions do not ask for a different manner.
-  </Step>
-  <Step title="Global Personalization settings">
-    Your account's **Tone**, **Answer length**, and **Interests** act as quiet defaults across every Daub until overridden above.
-  </Step>
-</Steps>
-
-## Writing Effective Instructions
-
-Keep instructions specific, testable, and focused on outcomes rather than vague traits.
+Say what you want done and how the answer should look. "Be helpful and smart" doesn't change much. These do:
 
 <AccordionGroup>
-  <Accordion title="Define the role and audience">
-    Specify what kind of help you want and your baseline knowledge level.
-    Example: `"Help me review TypeScript backend code for edge cases, race conditions, and unclear naming. Skip basic syntax explanations."`
+  <Accordion title="Who it's for and what it should skip">
+    "Review my TypeScript backend code for edge cases, race conditions and unclear names. I know the basics, so skip syntax explanations."
   </Accordion>
-  <Accordion title="Set output format and constraints">
-    State how answers should look when you want consistency.
-    Example: `"Start with a one-sentence verdict, followed by numbered action items. Keep explanations under 150 words unless I ask to go deeper."`
+  <Accordion title="How answers should look">
+    "Start with a one-line verdict, then numbered fixes. Stay under 150 words unless I ask for more."
   </Accordion>
-  <Accordion title="Specify tool habits">
-    You can guide when the Daub should check tools.
-    Example: `"Always verify current API versions with web_search before giving configuration steps, and show sources."`
+  <Accordion title="When to use its tools">
+    "Before giving setup steps, search the web for the current version and show your sources."
   </Accordion>
 </AccordionGroup>
 
-<Check>
-You can mention `local_browser`, `web_search`, or `run_code` naturally by describing the behavior you want ("search the web before answering", "test math or parsing by running code"), or simply toggle specific capabilities off in the Daub's **Tools** switches when you never want it to use them.
-</Check>
+<Tip>
+If a Daub should never do something, like browse the web, turn that tool off in **Edit Daub => Tools** instead of writing it into the instructions. A switch is always kept to.
+</Tip>
 
-## Global Personalization Options
+## Your settings
 
-Change these at any time under **Settings -> Personalization**:
+In **Settings => Personalization**, for every Daub:
 
-- **Tone**:
-  - `Casual`: Relaxed and friendly, like a smart friend.
-  - `Balanced`: Warm, clear, and to the point.
-  - `Precise`: Neutral, exact, and without small talk.
-- **Answer length**:
-  - `Short`: Direct answer first, details on request.
-  - `Medium`: Clear answer with the main reasoning.
-  - `Detailed`: Thorough walkthrough with steps and examples.
-- **Interests**: Up to 6 selected topics providing subtle background context.
+| Setting | Options |
+|---|---|
+| Tone | **Casual**: relaxed and friendly, like a smart friend. **Balanced**: warm but to the point. **Precise**: neutral, exact, no small talk. |
+| Answer length | **Short**: the answer first, details on request. **Medium**: a clear answer with the key why. **Detailed**: thorough, with examples and steps. |
+| Interests | Up to 6 topics, used as quiet background. |
 
-Any update to **Settings -> Personalization** applies immediately on your next message.
+**Sounds like this** shows a sample reply as you change them. Changes count from your next message.

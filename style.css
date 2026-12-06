@@ -1,75 +1,238 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap");
+
 :root {
-  --daubs-page-dark: #0d0f14;
-  --daubs-surface-dark: #14161c;
-  --daubs-surface-2-dark: #1b1e26;
-  --daubs-line-dark: #262a34;
-  --daubs-line-strong-dark: #323846;
-  --daubs-ink-dark: #eceef3;
+  --daubs-page: oklch(97% 0.002 248);
+  --daubs-surface: oklch(99.4% 0 0);
+  --daubs-surface-2: oklch(97% 0.002 248);
+  --daubs-surface-3: oklch(94.5% 0.003 248);
+  --daubs-line: oklch(92.5% 0.003 248);
+  --daubs-line-strong: oklch(87% 0.004 248);
+  --daubs-ink: oklch(15.3% 0.005 248.2);
+  --daubs-ink-2: oklch(40% 0.006 248);
+  --daubs-ink-3: oklch(52% 0.007 248);
+  --daubs-ink-hover: oklch(27% 0.006 248);
+  --daubs-on-ink: oklch(99.4% 0 0);
+  --daubs-accent: oklch(53.2% 0.192 261.7);
+  --daubs-shadow: oklch(15.3% 0.005 248.2);
+  --daubs-mono: "Geist Mono", ui-monospace, monospace;
 }
 
-.dark body,
-html.dark body {
-  background-color: var(--daubs-page-dark);
-  color: var(--daubs-ink-dark);
+html.dark {
+  --daubs-page: oklch(15.3% 0.005 248.2);
+  --daubs-surface: oklch(20.5% 0.007 248);
+  --daubs-surface-2: oklch(18.5% 0.006 248);
+  --daubs-surface-3: oklch(22% 0.007 248);
+  --daubs-line: oklch(24% 0.007 248);
+  --daubs-line-strong: oklch(30% 0.008 248);
+  --daubs-ink: oklch(96.5% 0.002 248);
+  --daubs-ink-2: oklch(76% 0.006 248);
+  --daubs-ink-3: oklch(64% 0.008 248);
+  --daubs-ink-hover: oklch(88% 0.003 248);
+  --daubs-on-ink: oklch(15.3% 0.005 248.2);
+  --daubs-accent: oklch(70.8% 0.152 262.8);
+  --daubs-shadow: oklch(4% 0.003 248);
 }
 
-.dark [data-layout-item="navbar"],
-.dark [data-layout-item="header"] {
-  background-color: rgba(13, 15, 20, 0.88);
-  border-bottom-color: var(--daubs-line-dark);
-  backdrop-filter: blur(12px);
+body {
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
 }
 
-.dark [data-layout-item="sidebar"] {
-  background-color: var(--daubs-page-dark);
-  border-right-color: var(--daubs-line-dark);
+::selection {
+  background: color-mix(in oklab, var(--daubs-accent) 30%, transparent);
 }
 
-.dark [data-layout-item="tabs"] {
-  border-bottom-color: var(--daubs-line-dark);
+:focus-visible {
+  outline: 2px solid var(--daubs-accent);
+  outline-offset: 2px;
 }
 
-.dark [data-layout-item="footer"] {
-  background-color: var(--daubs-page-dark);
-  border-top-color: var(--daubs-line-dark);
+#navbar > div:first-child,
+#navbar [class*="backdrop-blur"] {
+  border-color: var(--daubs-line);
 }
 
-.dark [data-component-item="code-block"] {
-  background-color: var(--daubs-surface-dark);
-  border: 1px solid var(--daubs-line-dark);
+#page-title {
+  color: var(--daubs-ink);
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
-.dark [data-component-item="alert"] {
-  background-color: var(--daubs-surface-dark);
-  border-color: var(--daubs-line-strong-dark);
+#content-area .prose,
+#content-area .prose p,
+#content-area .prose li,
+#content-area .prose td,
+#content-area [data-component-part="step-content"],
+#content-area [data-component-part="accordion-content"],
+#content-area [data-component-part="card-content"] {
+  color: var(--daubs-ink-2);
 }
 
-.dark [data-component-item="accordion"] {
-  background-color: var(--daubs-surface-dark);
-  border-color: var(--daubs-line-dark);
+#content-area .prose h2,
+#content-area .prose h3,
+#content-area .prose h4,
+#content-area .prose strong,
+#content-area .prose th,
+#content-area [data-component-part="step-title"],
+#content-area [data-component-part="step-title"] *,
+#content-area [data-component-part="accordion-title"],
+#content-area [data-component-part="card-title"] {
+  color: var(--daubs-ink);
 }
 
-.dark [data-component-item="docs-table"] table {
-  border-color: var(--daubs-line-dark);
-}
-
-.dark [data-component-item="docs-table"] th {
-  background-color: var(--daubs-surface-dark);
-  color: var(--daubs-ink-dark);
-  border-bottom-color: var(--daubs-line-strong-dark);
-}
-
-.dark [data-component-item="docs-table"] td {
-  border-bottom-color: var(--daubs-line-dark);
-}
-
-.dark [data-layout-item="search"] [data-component-item="command-popup"] {
-  background-color: var(--daubs-surface-dark);
-  border-color: var(--daubs-line-strong-dark);
-}
-
-[data-layout-item="article"] h1,
-[data-layout-item="article"] h2,
-[data-layout-item="article"] h3 {
+#content-area .prose h2,
+#content-area .prose h3 {
+  font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+#content-area .prose a:not(.card) {
+  color: var(--daubs-ink);
+  font-weight: 600;
+  text-decoration-color: var(--daubs-line-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease-out;
+}
+
+#content-area .prose a:not(.card):hover {
+  text-decoration-color: currentColor;
+}
+
+#content-area code,
+#content-area pre,
+#content-area kbd {
+  font-family: var(--daubs-mono);
+  font-variant-numeric: normal;
+}
+
+#content-area :not(pre) > code {
+  color: var(--daubs-ink);
+  background: var(--daubs-surface-3);
+  border: 0;
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+#content-area table {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+#content-area th,
+#content-area td {
+  border-color: var(--daubs-line);
+}
+
+#content-area .card {
+  position: relative;
+  isolation: isolate;
+  background: var(--daubs-surface);
+  border-color: var(--daubs-line);
+  border-radius: 24px;
+  box-shadow: 0 1px 1px color-mix(in oklab, var(--daubs-shadow) 4%, transparent), 0 2px 4px color-mix(in oklab, var(--daubs-shadow) 4%, transparent), 0 8px 16px -4px color-mix(in oklab, var(--daubs-shadow) 6%, transparent);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
+}
+
+#content-area .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  color: var(--daubs-ink);
+  opacity: 0.09;
+  background-image: radial-gradient(circle, currentColor 1.2px, transparent 1.75px);
+  background-size: 11px 11px;
+  mask-image: radial-gradient(circle at 100% 0%, black, transparent 45%);
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, black, transparent 45%);
+  transition: opacity 200ms ease-out;
+  pointer-events: none;
+}
+
+#content-area a.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--daubs-line-strong);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--daubs-shadow) 5%, transparent), 0 4px 8px color-mix(in oklab, var(--daubs-shadow) 5%, transparent), 0 16px 32px -8px color-mix(in oklab, var(--daubs-shadow) 12%, transparent);
+}
+
+#content-area a.card:hover::before {
+  opacity: 0.22;
+}
+
+#content-area a.card:active {
+  transform: translateY(-1px);
+}
+
+#content-area .callout {
+  background: var(--daubs-surface-2);
+  border-color: var(--daubs-line);
+  border-radius: 20px;
+  color: var(--daubs-ink-2);
+}
+
+#content-area .callout [data-component-part="callout-icon"] svg {
+  color: var(--daubs-ink);
+}
+
+#content-area .accordion-group,
+#content-area .accordion {
+  background: var(--daubs-surface);
+  border-color: var(--daubs-line);
+}
+
+#content-area [data-component-part="accordion-button"] {
+  min-height: 44px;
+  transition: background-color 150ms ease-out;
+}
+
+#content-area [data-component-part="accordion-button"]:hover {
+  background: var(--daubs-surface-2);
+}
+
+#content-area [data-component-part="step-number"] > div,
+#content-area [data-component-part="step-indicator"] {
+  background: var(--daubs-ink);
+  color: var(--daubs-on-ink);
+  font-weight: 700;
+}
+
+#content-area [data-component-part="step-line"] {
+  background: var(--daubs-line);
+}
+
+#topbar-cta-button a {
+  min-height: 44px;
+  padding-inline: 16px 12px;
+}
+
+#topbar-cta-button a > span:first-child {
+  background: var(--daubs-ink);
+  border-radius: 10px;
+  opacity: 1;
+  transition: background-color 150ms ease-out;
+}
+
+#topbar-cta-button a:hover > span:first-child {
+  background: var(--daubs-ink-hover);
+}
+
+#topbar-cta-button a > div > span,
+#topbar-cta-button a svg {
+  color: var(--daubs-on-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #content-area .card,
+  #content-area .card::before,
+  #content-area .prose a,
+  #content-area [data-component-part="accordion-button"] {
+    transition: none;
+  }
+
+  #content-area a.card:hover,
+  #content-area a.card:active {
+    transform: none;
+  }
 }

@@ -1,74 +1,58 @@
 ---
-title: "Web Search, Reading & Code"
-description: "What the 8 cloud and workspace tools do and their exact boundaries."
-icon: "globe"
+title: "Web, files and code"
+description: "How the tools for the web, files, math and code work, and where they stop."
 ---
 
-This page covers the eight server and workspace tools available across web and mobile clients (and alongside Local browser on desktop). For desktop-only browser automation, see [Desktop Local Browser](/tools/local-browser).
+## Web search
 
-## Research & Browsing Tools
+Looks up current facts, news, prices and docs, instead of relying on what the AI learned in training. The pages it used show up under the reply as sources.
 
-### Web search (`web_search`)
+In the desktop app, the [local browser](/tools/local-browser) searches instead.
 
-Looks up current facts, recent releases, prices, schedules, and documentation online instead of relying on training cutoff knowledge. Search results include titles, URLs, and snippets, and cited pages appear as clickable source chips beneath the reply.
+## Read web pages
 
-*On the Daubs desktop app when Local browser is active, Local browser handles live web searches directly from your computer instead of using cloud search.*
+Opens a link you share, or one it found, and reads the text. It reads PDFs on the web too.
 
-### Read web pages (`fetch_url`)
+- Only public `http` and `https` links. Local addresses and links with a login in them are blocked.
+- Up to 3 MB per page. Long pages are read in parts.
 
-Opens public `http://` or `https://` links you paste in chat (or links surfaced by search) and extracts readable text or public PDF text layers.
+## Cloud browser
 
-- **Security boundaries**: Only standard ports (`80` and `443`) on public internet addresses are allowed. Links containing embedded usernames/passwords, `localhost`, or private network addresses are blocked.
-- **Size and pagination**: Stops downloading at **3 MB** per page, follows up to 5 redirects, and reads longer pages in **12,000-character** segments.
+For pages a plain link can't read, like pages full of scripts, tables or embedded content. It can also go through up to 10 pages of a site to find what you asked for.
 
-### Cloud browser (`cloud_browser`)
+It only reads: it doesn't click, fill in forms or sign in. In the desktop app, the local browser does this instead.
 
-Used automatically when plain link reading is insufficient (for example JavaScript-heavy pages, tables, or embedded widgets) or when you want a Daub to explore up to **10 pages** inside a site to locate specific information.
+## Read files
 
-- Supports `open` (up to **5 URLs** at once with optional focus query) and `crawl` (follows links up to 2 levels deep from a starting URL based on plain-language instructions).
-- Read-only: it cannot click buttons, fill forms, or log in to accounts. On the desktop app, **Local browser** replaces this tool.
+Reads the files you attach to a chat: `.txt`, `.md`, `.csv`, `.json` and `.pdf`. Long files are read in parts, so big documents still fit. See [Files and voice](/chat/files-and-voice).
 
-## Files, Math & Time Tools
+## Calculator
 
-### Read files (`read_file`)
-
-Lets a Daub inspect the extracted text from `.txt`, `.md`, `.csv`, `.json`, and `.pdf` attachments in the active conversation. Long files are read incrementally in **20,000-character** chunks so large documents do not overflow the reply.
-
-### Calculator (`calculator`)
-
-Evaluates arithmetic, percentages, math functions (`sqrt`, `log`, trigonometry, `mean`, rounding), multi-line variables, and physical unit conversions (such as `"5 km to mi"` or `"72 degF to degC"`) with exact precision rather than mental estimation.
+Exact math instead of guessing: percentages, functions like square roots and logs, averages, rounding, and unit conversions like "5 km to mi" or "72 °F to °C".
 
 <Note>
-Calculator converts physical and mathematical units, not live currency exchange rates. When asked for current FX rates, a Daub uses web search instead.
+It converts units, not currencies. For exchange rates, a Daub searches the web.
 </Note>
 
-### Date & time (`date_time`)
+## Date & time
 
-Handles daylight-saving-aware time conversions and calendar arithmetic using IANA time zones (such as `Europe/Warsaw` or `America/New_York`), automatically anchored to the time zone sent by your device:
-- Check the exact local time in another zone.
-- Convert timestamps between time zones.
-- Compute differences or add/subtract years, months, weeks, days, hours, or minutes cleanly across month boundaries.
+The time in another city, converting between time zones, days between two dates, adding weeks or hours to a date. It knows about daylight saving and starts from your own time zone.
 
-## Compute & Collaboration Tools
+## Run code
 
-### Run code (`run_code`)
+Writes and runs JavaScript or TypeScript to compute, parse or check things.
 
-Executes **JavaScript or TypeScript** (Node.js) inside an isolated throwaway sandbox to test snippets, parse structured inputs, verify algorithms, or run numerical simulations.
-
-| Constraint | Value |
+| Limit | Value |
 |---|---|
-| Supported languages | JavaScript, TypeScript only (Python is not offered) |
-| Execution timeout | **30 seconds** per run |
-| Code input limit | **20,000 characters** |
-| Captured output limit | **8,000 characters** (`stdout`) |
-| Network & file access | No internet access; no automatic file mount (the Daub passes needed data inline) |
+| Languages | JavaScript and TypeScript |
+| Time | up to 30 seconds a run |
+| Internet | none |
+| Files | none: the Daub puts the data into the code itself |
 
-Each sandbox is destroyed immediately after the run finishes.
+Each run happens in a sealed sandbox that's deleted right after.
 
-### Ask other Daubs (`ask_daub`)
+## Ask other Daubs
 
-Lets one of your Daubs delegate a focused sub-question to another enabled Daub on your account when that assistant's instructions or model fit the task better (for example, your writing Daub asking your coding Daub to validate a snippet).
+A Daub can ask another of your Daubs when the question fits that one better. Your writing Daub might ask your coding Daub to check a snippet.
 
-- **Single hop, isolated context**: The consulted Daub receives only the question and necessary context, answers once without calling further tools (up to 1,024 tokens), and returns its answer to the Daub you are talking to.
-- **No infinite loops**: A consulted Daub cannot trigger another nested `ask_daub` call.
-- **Usage accounting**: Tokens generated by the consulted Daub count toward that Daub's model provider quota on your account.
+The Daub it asks gets only the question, answers once without using tools, and can't ask anyone else. Then the Daub you're talking to answers you itself. What the second Daub writes counts toward your allowance for its AI.

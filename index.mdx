@@ -1,45 +1,45 @@
 ---
-title: "Welcome to Daubs"
-description: "Personal AI assistants shaped by you, with live tools, file reading, and desktop browser control."
-icon: "sparkles"
+title: "Daubs docs"
+sidebarTitle: "Overview"
+description: "Make your own AI helpers, each with its own look, personality and job. Here's how everything works."
 ---
 
-Daubs is a workspace where you create and talk to your own AI assistants. Each Daub has its own look, personality, instructions, underlying AI model, and individual tool permissions. Conversations stay organized per Daub and sync across your devices.
+A Daub is an AI helper you make yourself. You give it a name, a face and a job, pick the AI behind it, and choose what it may do: search the web, read your files, check your calendar, remind you of things. Every Daub keeps its own chats, and they follow you to every device.
 
 <Columns cols={2}>
-  <Card title="Quickstart" icon="zap" href="/quickstart">
-    Sign in with an email code, finish your profile, and build your first Daub in two minutes.
+  <Card title="Quickstart" href="/quickstart">
+    From sign-in to your first chat in about two minutes.
   </Card>
-  <Card title="Create & Customize a Daub" icon="palette" href="/daubs/creating-daubs">
-    Configure avatar traits, personality, custom instructions, model choice, and per-Daub tool access.
+  <Card title="Make a Daub" href="/daubs/creating-daubs">
+    Its look, personality, instructions, AI and tools.
   </Card>
-  <Card title="Chatting & Conversations" icon="message-square" href="/chat/conversations">
-    Manage threads, track live tool execution and sources, attach files, and dictate messages.
+  <Card title="Tools" href="/tools/overview">
+    What your Daubs can do while they answer, and how to switch it off.
   </Card>
-  <Card title="Built-in Tools" icon="wrench" href="/tools/overview">
-    Let Daubs search the web, read links and documents, run JavaScript/TypeScript, or use the desktop browser.
+  <Card title="Privacy and your data" href="/account/privacy-and-data">
+    Where your chats go, what's shared, and how to take it all with you.
   </Card>
 </Columns>
 
-## Core Ideas
+## Where you can use it
 
-- **Purpose-built assistants**: Instead of repeating the same prompt in a single generic chat window, create dedicated Daubs for studying, coding reviews, workout planning, email drafting, or research.
-- **Two selectable AI models**: Pick between **DeepSeek** and **Claude Haiku** per Daub, and switch models at any time without losing your conversation history.
-- **Explicit tool boundaries**: Every Daub has its own tool switches (web search, page reading, calculator, date and time, attached files, sandboxed code execution, asking your other Daubs, cloud browser, and desktop local browser).
-- **Clear privacy and quotas**: View your daily message and token counters live in Settings, mask your email when screen sharing, adjust telemetry and error reporting, or export your full history as JSON.
+Your Daubs, chats and settings are the same everywhere you sign in.
 
-## Platform Availability
-
-Your account, custom Daubs, and conversation history stay synchronized across web and supported client apps.
-
-| Feature | Web (Chrome, Edge, Safari) | Web (Firefox) | Desktop App |
+| Feature | Web app | Desktop app | Mobile app |
 |---|---|---|---|
-| Custom Daubs & synced chats | Supported | Supported | Supported |
-| File uploads (`.txt`, `.md`, `.csv`, `.json`, `.pdf`) | Supported | Supported | Supported |
-| Voice dictation | Supported | Unavailable | Unavailable |
-| Cloud search & cloud browser | Supported | Supported | Replaced by Local browser |
-| Local browser control | Desktop only | Desktop only | Supported |
+| Your Daubs and chats | Yes | Yes | Yes |
+| Files in chat | Yes | Yes | Yes |
+| Gmail, Calendar and Drive | Yes | Yes | Yes |
+| Voice typing | Chrome, Edge and Safari | No | With your phone's keyboard |
+| Browsing the web for you | In the cloud | In a browser on your computer | In the cloud |
+| Proton Mail | No | Yes, through Proton Mail Bridge | No |
+
+The web app is at [dash.daubs.app](https://dash.daubs.app). The desktop app is for Windows, macOS and Linux, and the mobile app for iPhone, iPad and Android. Both are on the [download page](https://www.daubs.app/download).
 
 <Info>
-Daubs is currently in **Beta** with a Free tier ($0/month, no card required). Higher-capacity Pro and Ultra tiers are shown in the plan roadmap under [Plans, Quotas & Reset Times](/account/plans-and-limits).
+The mobile app is on its way. Until it's out, open [dash.daubs.app](https://dash.daubs.app) in your phone's browser: everything in the web app works there.
 </Info>
+
+<Note>
+Daubs is in beta and free while it is. You don't need a card, and nothing is ever charged unless you choose a paid plan yourself. See [Plans and limits](/account/plans-and-limits).
+</Note>

@@ -1,57 +1,52 @@
 ---
-title: "Sign In & Onboarding"
-description: "How passwordless authentication and the four-step onboarding flow work."
-icon: "user-check"
+title: "Sign in and set up"
+description: "How signing in works, and the four steps you go through the first time."
 ---
 
-Daubs uses passwordless authentication. There are no passwords to create, store, or reset.
+## Signing in
 
-## Signing In
+Daubs has no passwords. You sign in with a code we email you:
 
-### Email one-time codes (OTP)
+1. Enter your email and ask for a code.
+2. Type the 6-digit code from the email.
 
-1. Enter your email address and request a sign-in code.
-2. Check your inbox for the verification code and enter it on the verification screen.
-3. Wait times between resend requests have a 30-second cooldown, and hourly send and attempt limits protect your account against automated guessing.
+If the email doesn't come, check your spam folder. You can ask for a new code after 30 seconds. After too many tries, sending pauses for a while to keep your account safe.
 
 <Note>
-Disposable email addresses and domains without valid mail delivery records are rejected at code request time. Use a standard personal or work address you control.
+Throwaway email addresses don't work, and neither do domains that can't receive mail. Use an address you'll keep.
 </Note>
 
-### Google sign-in
+If Google sign-in is on, you can also click **Continue with Google**.
 
-When Google sign-in is enabled on your workspace, select **Continue with Google** on the login page to authenticate via OAuth and return directly to the app.
+## The first time
 
-## Four-Step Onboarding
+New accounts go through four short steps. What you pick is saved as you go, so reloading the page doesn't lose it.
 
-New accounts complete four short setup steps before entering the main workspace. Your in-progress draft is saved automatically in your current browser tab so reloading mid-flow does not lose your choices.
+### 1. Name and username
 
-### 1. Profile (Name & Username)
+Your **name** is what your Daubs call you, up to 60 characters.
 
-- **Display name**: Required, up to 60 characters. Daubs use your first name occasionally in conversation where natural.
-- **Username**: Case-insensitive handle stored in lowercase (with any leading `@` stripped automatically). Validation rules:
-  - **Length**: 3 to 20 characters
-  - **Starting character**: Must begin with a lowercase letter (`a-z`)
-  - **Allowed characters**: Lowercase letters, numbers, and single underscores (`a-z`, `0-9`, `_`)
-  - **Restrictions**: No consecutive underscores (`__`), no trailing underscore, and no system-reserved words (`admin`, `support`, `daubs`, `api`, and similar names)
+Your **username** is your handle. It has:
 
-### 2. Photo or Avatar
+- 3 to 20 characters
+- a lowercase letter first
+- only lowercase letters, numbers and single underscores after that, and no underscore at the end
 
-If you do not upload a profile photo, your account displays a generated Daub avatar determined by your account ID and preferences.
+A few names are taken by Daubs itself, like `admin` or `support`.
 
-When photo uploads are enabled, you can upload and crop an image right inside onboarding or later in **Settings -> Profile**:
+### 2. Photo
 
-- **Accepted formats**: JPEG, PNG, and WebP
-- **Raw input file limit**: Up to 25 MB prior to client-side cropping
-- **Minimum dimensions**: At least 128 x 128 px
-- **Cropper & output**: Square crop window with 1x to 4x zoom (mouse wheel/pinch or slider) and drag/arrow-key repositioning; resized on your device to 512 x 512 px and stored under the 1 MB upload limit.
+Upload a photo, or keep a Daub made for you as your picture.
 
-Removing a custom photo later immediately restores your generated Daub avatar.
+- JPEG, PNG or WebP, up to 25 MB
+- at least 128 × 128 pixels
+
+You crop it to a square right there: zoom up to 4× and drag it into place. It's shrunk on your device before it's uploaded.
 
 ### 3. Interests
 
-Pick up to **6** topics from the built-in list (`Studying`, `Work & productivity`, `Writing`, `Coding`, `Fitness`, `Cooking & food`, `Money & taxes`, `Languages`, `Travel`, `Wellbeing`, `Art & ideas`, `Just curious`). Your Daubs receive this quietly as background context without bringing it up unprompted.
+Pick up to 6 topics, like **Studying**, **Coding** or **Travel**. Your Daubs use them as quiet background and don't bring them up on their own.
 
-### 4. Default Reply Style
+### 4. How you like replies
 
-Choose a global baseline **Tone** (`Casual`, `Balanced`, `Precise`) and **Answer length** (`Short`, `Medium`, `Detailed`). A live preview block shows how the selected combination reads before you finish onboarding. You can adjust any of these later in **Settings -> Personalization**.
+Choose a **tone** (Casual, Balanced or Precise) and an **answer length** (Short, Medium or Detailed). A sample reply shows how they sound together. You can change them any time in **Settings => Personalization**.

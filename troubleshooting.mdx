@@ -1,62 +1,71 @@
 ---
-title: "Troubleshooting & FAQ"
-description: "Solutions for sign-in, upload, voice dictation, limit, and connection issues."
-icon: "help-circle"
+title: "Troubleshooting"
+description: "Fixes for the things that most often go wrong."
 ---
 
-Common issues and how to resolve them quickly.
-
-## Sign-in & Onboarding
+## Signing in
 
 <AccordionGroup>
-  <Accordion title="The verification email was rejected or did not arrive">
-    - Wait for the 30-second resend timer and check your spam or promotions folders.
-    - If you see `"This email can't receive sign-in codes"`, your email domain is flagged as disposable or lacks valid mail delivery records. Use a standard personal or work email address.
-    - Too many verification attempts or code requests lock sends briefly for rate protection; wait and request a fresh code.
+  <Accordion title="The code didn't come">
+    Check your spam folder, and wait 30 seconds before asking for a new one. After too many tries, sending pauses for a while: wait, then ask for a fresh code.
   </Accordion>
-  <Accordion title="Why is my username invalid?">
-    Usernames are converted to lowercase with any leading `@` removed and must meet all of these rules:
-    - 3 to 20 characters long
-    - Starts with a letter (`a-z`)
-    - Uses only lowercase letters, numbers, and single underscores (`_`)
-    - No consecutive underscores (`__`), no trailing underscore, and not a reserved word (`admin`, `support`, `daubs`, etc.)
+  <Accordion title="&quot;This email can't receive sign-in codes&quot;">
+    The address is a throwaway one, or its domain can't receive mail. Use an address you'll keep.
   </Accordion>
-  <Accordion title="My profile photo upload failed">
-    Check that the file is a **JPEG**, **PNG**, or **WebP** image, at least **128 x 128 px** in resolution, and under **25 MB** before cropping.
+  <Accordion title="My username isn't accepted">
+    It needs 3 to 20 characters, a lowercase letter first, and then only lowercase letters, numbers and single underscores, with no underscore at the end. A few names, like `admin`, are taken by Daubs itself.
+  </Accordion>
+  <Accordion title="My photo won't upload">
+    Use a JPEG, PNG or WebP of at least 128 × 128 pixels and up to 25 MB.
   </Accordion>
 </AccordionGroup>
 
-## Chatting, Files & Voice
+## Chats
 
 <AccordionGroup>
-  <Accordion title="I see 'A reply is still being written in this chat'">
-    Each conversation processes one reply at a time. Wait for the active response to finish or press `Esc` / **Stop** before sending the next message.
+  <Accordion title="&quot;A reply is still being written in this chat&quot;">
+    A chat writes one reply at a time. Wait for it to finish, or press **Stop** or `Esc`.
   </Accordion>
-  <Accordion title="Why did my message say the connection dropped?">
-    If your internet connection disconnects right as you press send, Daubs retries automatically without duplicating the turn. If the reply already started on the server before your browser lost the stream, reopen or refresh the conversation to view the saved reply.
+  <Accordion title="The connection dropped as I sent">
+    Daubs sends again on its own, without sending your message twice. If the reply had already started, reload the chat and it's there.
   </Accordion>
-  <Accordion title="A PDF or image file cannot be attached or read">
-    - Chat supports **`.txt`**, **`.md`/`.markdown`**, **`.csv`**, **`.json`**, and **`.pdf`** files up to **5 MB** per file and **5 files** per message.
-    - Make sure **Read files** is turned on under **Edit Daub -> Tools**.
-    - Image files (`PNG`, `JPEG`, `WebP`) cannot be inspected in chat messages, and scanned PDFs without a selectable text layer contain no readable text.
+  <Accordion title="A file can't be attached or read">
+    - You can attach `.txt`, `.md`, `.csv`, `.json` and `.pdf` files, up to 5 MB each and 5 per message.
+    - Check that **Read files** is on in **Edit Daub => Tools**.
+    - Images, and scanned PDFs with no text in them, can't be read.
   </Accordion>
-  <Accordion title="The microphone button for dictation is missing">
-    Voice dictation uses the browser's Web Speech API and is shown only in **Chrome**, **Edge**, and **Safari**. It is not available in **Firefox** or the **Daubs desktop app**. If the mic icon appears on a supported browser and fails to start, check site microphone permissions in your browser settings.
+  <Accordion title="There's no microphone button">
+    Voice typing works in Chrome, Edge and Safari, not in Firefox or the desktop app. If the button is there but nothing happens, allow the microphone for Daubs in your browser's site settings.
   </Accordion>
 </AccordionGroup>
 
-## Limits & Tools
+## Tools and apps
 
 <AccordionGroup>
-  <Accordion title="I hit a daily message limit or AI token allowance">
-    Open **Settings -> Billing** to see your current daily message counter, per-provider token meters (**DeepSeek** and **Claude Haiku**), and the exact reset time in your local time zone (daily limits reset at midnight UTC; monthly token limits reset on the 1st UTC).
-
-    If only one AI model reached its limit, edit your Daub and switch its **Model** to the other provider to continue right away.
+  <Accordion title="A tool says &quot;Not set up yet&quot; or failed">
+    Open **Plugins** in the sidebar to see which tools are ready. **Not set up yet** means it's not ready on our side. If a tool failed halfway, try again, or click **Used N tools** above the reply to see what went wrong.
   </Accordion>
-  <Accordion title="A tool shows 'Not set up yet' or failed mid-reply">
-    Open **Plugins** in the lower-left sidebar to check workspace availability for all 9 tools:
-    - Tools labeled **Not set up yet** are currently disabled on the server.
-    - **Local browser** requires the Daubs desktop app (`Desktop app`).
-    - If an active tool fails due to a temporary third-party outage, retry your prompt once or check the step details by expanding the completed activity block above the reply.
+  <Accordion title="Gmail, Calendar or Drive stopped working">
+    If Settings shows **Needs reconnecting**, Google stopped accepting access, often after a password change. Connect Google again in **Settings => Integrations**.
+  </Accordion>
+  <Accordion title="Proton Mail doesn't connect">
+    Proton Mail works only in the desktop app, with Proton Mail Bridge running. Use the password Bridge shows for your account, not your Proton password.
+  </Accordion>
+  <Accordion title="A reminder didn't go off">
+    Click **Reminders** in the sidebar. A paused one won't go off, and if a task couldn't run, the list says why. Notifications on your device work only while Daubs is open in your browser.
   </Accordion>
 </AccordionGroup>
+
+## Limits
+
+<AccordionGroup>
+  <Accordion title="I ran out of messages or tokens">
+    **Settings => Billing** shows what you've used and when it resets, in your own time. Daily limits reset at midnight UTC, monthly ones on the 1st.
+
+    If only one AI ran out, edit the Daub and switch to the other one to keep going.
+  </Accordion>
+</AccordionGroup>
+
+## Still stuck?
+
+Write to [hi@daubs.app](mailto:hi@daubs.app), or check [status.daubs.app](https://status.daubs.app) to see if something is down.

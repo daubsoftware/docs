@@ -1,46 +1,37 @@
 ---
-title: "Plans, Quotas & Reset Times"
-description: "Understand plan tiers, daily message and token meters, and when allowances reset."
-icon: "credit-card"
+title: "Plans and limits"
+description: "What each plan gives you, the allowances you can see in Settings, and when they reset."
 ---
 
-Daubs is currently in **Beta** and free to use (`$0/month`), with no payment card required and no automatic charges. Check **Settings -> Billing** at any time to see your active plan and live meters.
+Daubs is in beta and free while it is. You don't need a card, and nothing is ever charged unless you choose a paid plan yourself. **Settings => Billing** shows your plan and how much you've used.
 
-## Plan Tiers
+## Plans
 
-| Feature | Free (Beta) | Pro (Planned) | Ultra (Planned) |
+| Plan | Free | Pro | Ultra |
 |---|---|---|---|
-| **Allowance multiplier** | `1x` base allowances | `5x` messages, tokens, and tools | `20x` messages, tokens, and tools |
-| **Custom Daubs** | Up to **30** | Up to **100** | Up to **300** |
-| **Burst rate limit** | **20** messages/minute | **40** messages/minute | **60** messages/minute |
-| **Models & tools** | DeepSeek & Claude Haiku, all available tools | Same, with `5x` quotas | Same, with `20x` quotas |
+| Messages, tokens and tool uses | the base allowance | 5× Free | 20× Free |
+| Daubs you can make | 30 | 100 | 300 |
+| Messages a minute | 20 | 40 | 60 |
+| AIs and tools | all of them | all of them | all of them |
 
-<Info>
-Paid plans are not billed yet during Beta. You will always see clear notice before anything changes, and nothing is ever charged unless you explicitly choose a paid plan.
-</Info>
+Pro and Ultra aren't on sale yet. Before anything about pricing changes, we'll tell you.
 
-## Live Usage Meters
+## Your allowance
 
-Open **Settings -> Billing** to view fresh counters across your account:
+In **Settings => Billing**:
 
-### Messages today
+**Messages today** counts what you've sent to all your Daubs today, out of your daily limit, and shows when it resets in your own time.
 
-Tracks the total number of messages you have sent across all Daubs during the current **UTC day**, along with your daily limit and exact reset time shown in your local time zone (`Resets at HH:MM`).
+**AI allowance** shows tokens for each AI, DeepSeek and Claude Haiku, today and this month. Tokens count your messages and the replies together: the chat so far, text from your files, and the steps a Daub takes with its tools. A token is about ¾ of a word.
 
-### AI allowance (tokens per provider)
+## When it resets
 
-Each AI model family has its own separate **Today** and **This month** token meters:
-- **DeepSeek** (`deepseek-flash`)
-- **Claude Haiku** (`claude-haiku-5-5`)
+| Limit | Resets |
+|---|---|
+| Messages a minute | within a minute |
+| Messages, tokens and tool uses per day | at midnight UTC, shown in your own time |
+| Tokens per month | on the 1st of each month, UTC |
 
-Tokens count both your prompt (including conversation history and attached file text) and the Daub's reply together, including any intermediate tool steps (`1 token` is roughly 3/4 of a word in English). If a provider is temporarily unavailable on the server, the card notes `Not available right now`.
-
-## When Counters Reset
-
-- **Burst limits (per minute)**: Roll over continuously after a few seconds to a minute.
-- **Daily limits (messages, daily tokens, daily tool uses)**: Reset at **00:00 UTC** (converted to your local clock in Billing).
-- **Monthly provider limits (monthly tokens)**: Reset on the **1st of each calendar month (UTC)**.
-
-<Check>
-If one AI provider reaches its daily or monthly token allowance, you can edit your Daub to switch between **DeepSeek** and **Claude Haiku** and keep talking in the same conversation right away.
-</Check>
+<Tip>
+Out of tokens for one AI? Edit the Daub, switch it to the other AI, and keep going in the same chat.
+</Tip>
